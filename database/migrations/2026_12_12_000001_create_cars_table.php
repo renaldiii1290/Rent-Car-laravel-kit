@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration {public function up():void{Schema::create('cars',function(Blueprint $t){$t->id();$t->string('name');$t->string('slug')->unique();$t->string('tag')->nullable();$t->unsignedBigInteger('price_per_day');$t->decimal('rating',2,1)->default(4.8);$t->enum('transmission',['Manual','Automatic']);$t->unsignedTinyInteger('seats');$t->string('image',2048);$t->boolean('is_available')->default(true);$t->timestamps();});}public function down():void{Schema::dropIfExists('cars');}};

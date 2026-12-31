@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration {public function up():void{Schema::create('bookings',function(Blueprint $t){$t->id();$t->foreignId('car_id')->constrained()->restrictOnDelete();$t->string('name',100);$t->string('phone',25);$t->string('email')->nullable();$t->date('start_date');$t->date('end_date');$t->string('location',100);$t->text('notes')->nullable();$t->unsignedBigInteger('total_price');$t->enum('status',['Menunggu','Dikonfirmasi','Ditolak','Selesai'])->default('Menunggu');$t->timestamps();});}public function down():void{Schema::dropIfExists('bookings');}};
